@@ -1,0 +1,147 @@
+# database update - database name, table , id , fields
+# fields key value pair
+import pymysql
+
+
+def update_database(tbname, dbname, id, **kwargs):
+    db = pymysql.connect(host='localhost', user='root', password='', database=dbname)
+    mycursor = db.cursor()
+
+    set_value = ','.join(f"{key}='{value}'" if not str(value).isdigit() else f"{key}= {value}" for key, value in kwargs.items())
+    sql = f"update {tbname} set {set_value} where id = {id}"
+    print(sql)
+    mycursor.execute(sql)
+    db.commit()
+    print("Updated Successfully!!")
+
+
+update_database('employee_details', 'Employee_management', 2, name='aar', email='a@gmail.com')
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
